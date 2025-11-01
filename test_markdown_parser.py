@@ -560,8 +560,8 @@ More text here.
         next_link2 = find_link(text, 2, start_pos=link2['end'])
         assert next_link2['start'] > eoc  # Next [2] is after EOC
 
-    def test_complete_renormalization_scenario(self):
-        """Test a complete renormalization scenario."""
+    def test_complete_normalization_scenario(self):
+        """Test a complete normalization scenario."""
         text = """# Document
 
 [first][1] and [second][2] and [third][1].
@@ -611,3 +611,406 @@ More text with [fourth][1] and [fifth][2].
         assert '[fourth][1]' in text
         assert '[fifth][2]' in text
 
+
+class TestURLSanitization:
+    """Test URL sanitization functions."""
+
+    def test_load_sanitization_keys_valid_file(self, tmp_path):
+        """Test loading sanitization keys from a valid file."""
+        # Create a test file
+        keys_file = tmp_path / "test-keys.txt"
+        keys_file.write_text("utm-source\nutm-medium\n# This is a comment\n\nutm-campaign\n")
+        
+        from markdown_parser import load_sanitization_keys
+        keys = load_sanitization_keys(keys_file)
+        
+        assert keys == {'utm-source', 'utm-medium', 'utm-campaign'}
+    
+    def test_load_sanitization_keys_empty_file(self, tmp_path):
+        """Test loading sanitization keys from an empty file."""
+        keys_file = tmp_path / "empty-keys.txt"
+        keys_file.write_text("")
+        
+        from markdown_parser import load_sanitization_keys
+        keys = load_sanitization_keys(keys_file)
+        
+        assert keys == set()
+    
+    def test_load_sanitization_keys_comments_only(self, tmp_path):
+        """Test loading sanitization keys from a file with only comments."""
+        keys_file = tmp_path / "comments-keys.txt"
+        keys_file.write_text("# Comment 1\n# Comment 2\n\n\n")
+        
+        from markdown_parser import load_sanitization_keys
+        keys = load_sanitization_keys(keys_file)
+        
+        assert keys == set()
+    
+    def test_load_sanitization_keys_nonexistent_file(self, tmp_path):
+        """Test loading sanitization keys from a nonexistent file."""
+        keys_file = tmp_path / "nonexistent.txt"
+        
+        from markdown_parser import load_sanitization_keys
+        import pytest
+        with pytest.raises(FileNotFoundError):
+            load_sanitization_keys(keys_file)
+    
+    def test_sanitize_url_removes_single_parameter(self):
+        """Test sanitizing a URL with a single parameter to remove."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?id=123&utm-source=newsletter"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is True
+        assert sanitized == "https://example.com/page?id=123"
+    
+    def test_sanitize_url_removes_multiple_parameters(self):
+        """Test sanitizing a URL with multiple parameters to remove."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?id=123&utm-source=email&utm-campaign=spring&ref=home"
+        keys = {'utm-source', 'utm-campaign'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is True
+        assert "utm-source" not in sanitized
+        assert "utm-campaign" not in sanitized
+        assert "id=123" in sanitized
+        assert "ref=home" in sanitized
+    
+    def test_sanitize_url_no_parameters_to_remove(self):
+        """Test sanitizing a URL with no matching parameters."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?id=123&ref=home"
+        keys = {'utm-source', 'utm-campaign'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is False
+        assert sanitized == url
+    
+    def test_sanitize_url_no_query_string(self):
+        """Test sanitizing a URL with no query string."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is False
+        assert sanitized == url
+    
+    def test_sanitize_url_empty_keys(self):
+        """Test sanitizing with no keys."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?utm-source=email"
+        keys = set()
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is False
+        assert sanitized == url
+    
+    def test_sanitize_url_removes_all_parameters(self):
+        """Test sanitizing a URL that removes all parameters."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?utm-source=email&utm-campaign=spring"
+        keys = {'utm-source', 'utm-campaign'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is True
+        # When all parameters are removed, query string should be empty
+        assert sanitized == "https://example.com/page"
+    
+    def test_sanitize_url_with_fragment(self):
+        """Test sanitizing a URL with a fragment."""
+        from markdown_parser import sanitize_url
+        
+        url = "https://example.com/page?id=123&utm-source=email#section"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys)
+        
+        assert changed is True
+        assert sanitized == "https://example.com/page?id=123#section"
+    
+    def test_sanitize_url_malformed_url(self):
+        """Test sanitizing a malformed URL."""
+        from markdown_parser import sanitize_url
+        
+        url = "not a valid url"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys, verbose=False)
+        
+        # Malformed URLs should be returned unchanged
+        assert changed is False
+        assert sanitized == url
+    
+    def test_sanitize_url_reconstruction_sanity_check(self):
+        """Test that URL reconstruction sanity check works for normal URLs."""
+        from markdown_parser import sanitize_url
+        
+        # Normal URL should pass reconstruction sanity check
+        url = "https://example.com/path?a=1&b=2&utm-source=test"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys, verbose=False)
+        
+        # Should successfully sanitize
+        assert changed is True
+        assert "utm-source" not in sanitized
+        assert "a=1" in sanitized
+        assert "b=2" in sanitized
+    
+    def test_rebuild_url_from_query_params_helper(self):
+        """Test that the URL rebuilding helper function works correctly."""
+        from markdown_parser import _rebuild_url_from_query_params
+        from urllib.parse import urlparse, parse_qs
+        
+        # Test a URL with multiple query parameters
+        url = "https://example.com/path?a=1&b=2&c=3#fragment"
+        parsed = urlparse(url)
+        query_params = parse_qs(parsed.query, keep_blank_values=True)
+        
+        # Rebuild should produce a valid URL
+        rebuilt = _rebuild_url_from_query_params(parsed, query_params)
+        
+        # Parse both to normalize for comparison
+        assert urlparse(rebuilt) == urlparse(url)
+    
+    def test_rebuild_url_consistency(self):
+        """Test that sanity check and actual sanitization use the same rebuilding logic."""
+        from markdown_parser import sanitize_url
+        
+        # If this test passes, it means both code paths use the same logic
+        # because they both call _rebuild_url_from_query_params
+        url = "https://example.com/test?a=1&utm-source=email&b=2"
+        keys = {'utm-source'}
+        
+        sanitized, changed = sanitize_url(url, keys, verbose=False)
+        
+        # If we get here without errors, the sanity check passed
+        # and the sanitization used the same rebuilding logic
+        assert changed is True
+        assert "utm-source" not in sanitized
+        assert "a=1" in sanitized
+        assert "b=2" in sanitized
+    
+    def test_find_all_definitions(self):
+        """Test finding all markdown definitions."""
+        from markdown_parser import find_all_definitions
+        
+        text = """[a1]: https://example.com
+Some text
+[a2]: https://example.org?id=123
+[b1]: https://test.com"""
+        
+        definitions = find_all_definitions(text)
+        
+        assert len(definitions) == 3
+        assert definitions[0]['id'] == 'a1'
+        assert definitions[0]['url'] == 'https://example.com'
+        assert definitions[1]['id'] == 'a2'
+        assert definitions[1]['url'] == 'https://example.org?id=123'
+        assert definitions[2]['id'] == 'b1'
+        assert definitions[2]['url'] == 'https://test.com'
+    
+    def test_find_all_definitions_with_titles(self):
+        """Test that definitions with titles extract only the URL, not the title."""
+        from markdown_parser import find_all_definitions
+        
+        text = """[a1]: https://example.com "Title with spaces"
+[a2]: https://test.org?utm_source=email 'Single quoted title'
+[a3]: https://other.com?id=123 (Parenthesized title)"""
+        
+        definitions = find_all_definitions(text)
+        
+        assert len(definitions) == 3
+        # URLs should NOT include the titles
+        assert definitions[0]['url'] == 'https://example.com'
+        assert definitions[1]['url'] == 'https://test.org?utm_source=email'
+        assert definitions[2]['url'] == 'https://other.com?id=123'
+        
+        # Verify no quotes or parentheses in the URLs
+        for defn in definitions:
+            assert '"' not in defn['url']
+            assert "'" not in defn['url']
+            assert '(' not in defn['url']
+    
+    def test_find_all_inline_links(self):
+        """Test finding all inline markdown links."""
+        from markdown_parser import find_all_inline_links
+        
+        text = "Here is [a link](https://example.com) and [another](https://test.org)."
+        
+        links = find_all_inline_links(text)
+        
+        assert len(links) == 2
+        assert links[0]['text'] == 'a link'
+        assert links[0]['url'] == 'https://example.com'
+        assert links[1]['text'] == 'another'
+        assert links[1]['url'] == 'https://test.org'
+    
+    def test_find_all_autolinks(self):
+        """Test finding all autolinks."""
+        from markdown_parser import find_all_autolinks
+        
+        text = "Visit <https://example.com> and <http://test.org> for more."
+        
+        autolinks = find_all_autolinks(text)
+        
+        assert len(autolinks) == 2
+        assert autolinks[0]['url'] == 'https://example.com'
+        assert autolinks[1]['url'] == 'http://test.org'
+    
+    def test_sanitize_markdown_urls_definitions_only(self):
+        """Test sanitizing only definition URLs."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = """[a1]: https://example.com?id=1&utm-source=email
+[a2]: https://test.org?utm-campaign=spring
+
+Check [this link](https://inline.com?utm-source=web)."""
+        
+        keys = {'utm-source', 'utm-campaign'}
+        sanitized = sanitize_markdown_urls(text, keys, all_links=False)
+        
+        # Definitions should be sanitized
+        assert '[a1]: https://example.com?id=1' in sanitized
+        assert '[a2]: https://test.org' in sanitized
+        
+        # Inline links should NOT be sanitized
+        assert '[this link](https://inline.com?utm-source=web)' in sanitized
+    
+    def test_sanitize_markdown_urls_all_links(self):
+        """Test sanitizing all link types."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = """[a1]: https://example.com?id=1&utm-source=email
+
+Check [this link](https://inline.com?id=2&utm-source=web).
+
+Visit <https://autolink.com?utm-campaign=spring> too."""
+        
+        keys = {'utm-source', 'utm-campaign'}
+        sanitized = sanitize_markdown_urls(text, keys, all_links=True)
+        
+        # All link types should be sanitized
+        assert '[a1]: https://example.com?id=1' in sanitized
+        assert '[this link](https://inline.com?id=2)' in sanitized
+        assert '<https://autolink.com>' in sanitized
+    
+    def test_sanitize_markdown_urls_no_keys(self):
+        """Test sanitizing with no keys returns unchanged text."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = "[a1]: https://example.com?utm-source=email"
+        keys = set()
+        
+        sanitized = sanitize_markdown_urls(text, keys)
+        
+        assert sanitized == text
+    
+    def test_sanitize_markdown_urls_no_matching_parameters(self):
+        """Test sanitizing when no URLs have matching parameters."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = "[a1]: https://example.com?id=123"
+        keys = {'utm-source'}
+        
+        sanitized = sanitize_markdown_urls(text, keys)
+        
+        # Text should be unchanged since no parameters match
+        assert sanitized == text
+    
+    def test_sanitize_markdown_urls_multiple_definitions(self):
+        """Test sanitizing multiple definitions."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = """[a1]: https://one.com?id=1&utm-source=email
+[a2]: https://two.com?ref=home
+[b1]: https://three.com?utm-campaign=spring&page=2"""
+        
+        keys = {'utm-source', 'utm-campaign'}
+        sanitized = sanitize_markdown_urls(text, keys)
+        
+        assert '[a1]: https://one.com?id=1' in sanitized
+        assert '[a2]: https://two.com?ref=home' in sanitized
+        assert '[b1]: https://three.com?page=2' in sanitized
+    
+    def test_sanitize_markdown_urls_preserves_order(self):
+        """Test that sanitization preserves text structure."""
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = """# Title
+
+Some content [link][a1] here.
+
+[a1]: https://example.com?utm-source=email
+
+More text."""
+        
+        keys = {'utm-source'}
+        sanitized = sanitize_markdown_urls(text, keys)
+        
+        # Structure should be preserved
+        assert sanitized.startswith("# Title")
+        assert "Some content [link][a1] here." in sanitized
+        assert "[a1]: https://example.com" in sanitized
+        assert sanitized.endswith("More text.")
+    
+    def test_integration_normalize_and_sanitize(self):
+        """Test integration of normalization and sanitization."""
+        # Import normalize_markdown from md-link-norm.py
+        import importlib.util
+        import sys
+        from pathlib import Path
+        
+        spec = importlib.util.spec_from_file_location(
+            "md_link_norm", 
+            Path(__file__).parent / "md-link-norm.py"
+        )
+        md_link_norm = importlib.util.module_from_spec(spec)
+        sys.modules['md_link_norm'] = md_link_norm
+        spec.loader.exec_module(md_link_norm)
+        
+        from markdown_parser import sanitize_markdown_urls
+        
+        text = """[link1][1] and [link2][2]
+
+[1]: https://example.com?utm-source=email
+[2]: https://test.org?id=123&utm-campaign=spring
+
+[link3][1] and [link4][2]
+
+[1]: https://other.com?ref=home
+[2]: https://another.org?utm-source=web"""
+        
+        # First normalize
+        normalized = md_link_norm.normalize_markdown(text, verbose=False)
+        
+        # Then sanitize
+        keys = {'utm-source', 'utm-campaign'}
+        sanitized = sanitize_markdown_urls(normalized, keys)
+        
+        # Check normalization happened
+        assert '[a1]' in sanitized
+        assert '[a2]' in sanitized
+        assert '[b1]' in sanitized
+        assert '[b2]' in sanitized
+        
+        # Check sanitization happened
+        assert 'utm-source' not in sanitized
+        assert 'utm-campaign' not in sanitized
+        assert 'id=123' in sanitized
+        assert 'ref=home' in sanitized

@@ -101,7 +101,7 @@ With liquid NWF ≈₽4.2 T and IMF growth at 0.6%, Russia can sustain tempo i
 [a1]: https://www.reuters.com/world/europe/russian-drone-missile-barrage-hits-ukraines-gas-facilities-kyiv-says-2025-10-16 "Russian air attacks hit Ukraine's gas sector, force Kyiv to import more gas"
 [a2]: https://kyivindependent.com/drones-reportedly-attack-oil-refinery-in-russias-saratov-oblast-for-2nd-time-in-a-month "Ukraine confirms drone strike on Russian oil refinery in ..."
 [a3]: https://www.reuters.com/sustainability/boards-policy-regulation/eu-publishes-rules-ban-close-back-door-russian-oil-2025-10-16 "EU publishes rules for ban to close 'back door' for Russian oil"
-[a4]: https://www.bairdmaritime.com/shipping/tankers/urals-crude-falls-below-price-cap-for-the-first-time-on-weak-brent-costly-shipping?utm_source=chatgpt.com "Urals crude falls below price cap on weak Brent, costly ..."
+[a4]: https://www.bairdmaritime.com/shipping/tankers/urals-crude-falls-below-price-cap-for-the-first-time-on-weak-brent-costly-shipping "Urals crude falls below price cap on weak Brent, costly ..."
 [a5]: https://www.cbr.ru/eng/hd_base/zcyc_params "Russian Government Bond Zero Coupon Yield Curve"
 [a6]: https://www.reuters.com/business/aerospace-defense/kyiv-says-north-korean-troops-operate-reconnaissance-drones-over-ukraine-2025-10-16 "Kyiv says North Korean troops operate reconnaissance ..."
 [a7]: https://www.reuters.com/business/energy/russias-oil-fuel-export-revenues-fell-again-september-iea-says-2025-10-14 "Russia's oil and fuel export revenues fell again in September, IEA says"
@@ -111,17 +111,17 @@ With liquid NWF ≈₽4.2 T and IMF growth at 0.6%, Russia can sustain tempo i
 [a11]: https://understandingwar.org/analysis/russia-ukraine/russian-offensive-campaign-assessment "Russian Offensive Campaign Update | ISW"
 [a12]: https://www.reuters.com/world/europe/inside-ukraines-drone-campaign-blitz-russias-energy-industry-2025-10-16 "Inside Ukraine's drone campaign to blitz Russia's energy industry"
 [a13]: https://www.reuters.com/business/energy/russia-suspends-reduction-damper-payment-subsidy-2025-10-12 "Russia suspends reduction to damper payment subsidy"
-[a14]: https://www.interfax.ru/business/1051810?utm_source=chatgpt.com "Дефицит бюджета РФ за 9 месяцев составил 3,8 трлн ..."
+[a14]: https://www.interfax.ru/business/1051810 "Дефицит бюджета РФ за 9 месяцев составил 3,8 трлн ..."
 [a15]: https://www.reuters.com/business/finance/russias-putin-says-measures-reduce-inflation-are-working-growth-needs-work-2025-09-15 "Russia's Putin says measures to reduce inflation are ..."
 [a16]: https://www.reuters.com/business/energy/russias-oil-exports-western-ports-stay-close-record-high-october-sources-say-2025-10-10 "Russia's oil exports from western ports to stay close ..."
-[a17]: https://www.themoscowtimes.com/2025/10/16/regions-calling-governments-cut-back-on-once-lucrative-military-enlistment-payments-a90832?utm_source=chatgpt.com "Regions Calling: Governments Cut Back on Once ..."
-[a18]: https://www.marinelink.com/news/uk-targets-lukoil-rosneft-shadow-fleet-531146?utm_source=chatgpt.com "UK Targets Lukoil, Rosneft, Shadow Fleet with Sanctions"
+[a17]: https://www.themoscowtimes.com/2025/10/16/regions-calling-governments-cut-back-on-once-lucrative-military-enlistment-payments-a90832 "Regions Calling: Governments Cut Back on Once ..."
+[a18]: https://www.marinelink.com/news/uk-targets-lukoil-rosneft-shadow-fleet-531146 "UK Targets Lukoil, Rosneft, Shadow Fleet with Sanctions"
 [a19]: https://www.reuters.com/pictures/pictures-day-october-16-2025-2025-10-16/NA77MPMLKVN27NVJCF7I776LI4 "Pictures of the Day | October 16, 2025"
 [a20]: https://www.reuters.com/business/energy/eu-parliament-committee-supports-quicker-phase-out-russian-gas-2025-10-16 "EU Parliament committee supports quicker phase out of Russian gas"
 [a21]: https://www.reuters.com/business/imf-downgrades-russias-2025-gdp-growth-forecast-06-2025-10-14 "IMF downgrades Russia's 2025 GDP growth forecast to 0.6%"
 [a22]: https://interfax.com/newsroom/top-stories/114119 "Russia's National Wealth Fund grows 20.5 bln rubles in ..."
 [a23]: https://kyivindependent.com/ukrainian-cyber-operatives-disrupt-russian-banking-payment-system-source "Ukrainian cyber operatives disrupt Russian banking ..."
-[a24]: https://unn.ua/en/news/this-is-opening-the-door-to-hidden-partial-mobilization-budanov-on-the-intentions-of-the-russian-government?utm_source=chatgpt.com "This is opening the door to hidden partial mobilization"
+[a24]: https://unn.ua/en/news/this-is-opening-the-door-to-hidden-partial-mobilization-budanov-on-the-intentions-of-the-russian-government "This is opening the door to hidden partial mobilization"
 
 
 ---
@@ -247,18 +247,18 @@ The most likely scenario is that Russia *can* sustain the war through late 2025,
 * [AP News](https://apnews.com/article/ffcba0fbc060197f50a52110347472a3?utm_source=chatgpt.com)
 
 [b1]: https://www.reuters.com/world/europe/russia-says-its-forces-take-control-three-more-villages-eastern-ukraine-2025-10-17 "Russia says its forces take control of three more villages in eastern Ukraine"
-[b2]: https://energynews.oedigital.com/energy-markets/2025/10/17/the-october-budget-revenue-for-russias-oil-and-gas-sector-is-expected-to-fall-by-21?utm_source=chatgpt.com "The October budget revenue for Russia's oil and gas sector ..."
+[b2]: https://energynews.oedigital.com/energy-markets/2025/10/17/the-october-budget-revenue-for-russias-oil-and-gas-sector-is-expected-to-fall-by-21 "The October budget revenue for Russia's oil and gas sector ..."
 [b3]: https://www.reuters.com/world/europe/inside-ukraines-drone-campaign-blitz-russias-energy-industry-2025-10-16 "Inside Ukraine's drone campaign to blitz Russia's energy ..."
 [b4]: https://freepolicybriefs.org/2025/10/10/russian-budget-deficit-widens-as-growth-stalls-and-oil-revenues-fall "Russian Budget Deficit Widens as Growth Stalls and Oil ..."
-[b5]: https://apnews.com/article/ce697e5eda6ce9793b4343499d105a8c?utm_source=chatgpt.com "After Zelenskyy meeting, Trump calls on Ukraine and Russia to 'stop where they are' and end the war"
-[b6]: https://www.pbs.org/newshour/world/russian-barrage-causes-blackouts-in-ukraine-as-zelenskyy-seeks-trumps-help?utm_source=chatgpt.com "Russian barrage causes blackouts in Ukraine as Zelenskyy ..."
-[b7]: https://www.themoscowtimes.com/2025/10/12/us-intelligence-helps-ukraine-strike-russian-energy-infrastructure-ft-a90789?utm_source=chatgpt.com "U.S. Intelligence Helps Ukraine Strike Russian Energy ..."
+[b5]: https://apnews.com/article/ce697e5eda6ce9793b4343499d105a8c "After Zelenskyy meeting, Trump calls on Ukraine and Russia to 'stop where they are' and end the war"
+[b6]: https://www.pbs.org/newshour/world/russian-barrage-causes-blackouts-in-ukraine-as-zelenskyy-seeks-trumps-help "Russian barrage causes blackouts in Ukraine as Zelenskyy ..."
+[b7]: https://www.themoscowtimes.com/2025/10/12/us-intelligence-helps-ukraine-strike-russian-energy-infrastructure-ft-a90789 "U.S. Intelligence Helps Ukraine Strike Russian Energy ..."
 [b8]: https://defense.info/featured-story/2025/10/the-russian-options-situation-report-october-2025 "The Russian Options: Situation Report, October 2025"
-[b9]: https://www.memri.org/reports/decoding-russias-new-budget-military-strategy-and-economic-recalibration?utm_source=chatgpt.com "Decoding Russia's New Budget: Military Strategy ..."
+[b9]: https://www.memri.org/reports/decoding-russias-new-budget-military-strategy-and-economic-recalibration "Decoding Russia's New Budget: Military Strategy ..."
 [b10]: https://euromaidanpress.com/2025/10/17/eu-readies-proposals-to-tap-e175-billion-in-frozen-russian-assets-for-ukraines-defense "EU readies proposals to tap €175 billion in frozen Russian ..."
-[b11]: https://apnews.com/article/ffcba0fbc060197f50a52110347472a3?utm_source=chatgpt.com "Germany pledges big military aid package to Ukraine as Kyiv puts 2026 defense needs at $120 billion"
+[b11]: https://apnews.com/article/ffcba0fbc060197f50a52110347472a3 "Germany pledges big military aid package to Ukraine as Kyiv puts 2026 defense needs at $120 billion"
 [b12]: https://euromaidanpress.com/2025/10/16/russia-war-economy-collapse-timeline "Russia's 25.6% real inflation reveals the timeline no one ..."
-[b13]: https://www.theguardian.com/world/2025/oct/18/ukraine-war-briefing-zelenskyy-realistic-about-chances-of-tomahawk-missile-deal?utm_source=chatgpt.com "Ukraine war briefing: Zelenskyy 'realistic' about chances of Tomahawk missile deal"
+[b13]: https://www.theguardian.com/world/2025/oct/18/ukraine-war-briefing-zelenskyy-realistic-about-chances-of-tomahawk-missile-deal "Ukraine war briefing: Zelenskyy 'realistic' about chances of Tomahawk missile deal"
 
 
 ---
@@ -390,18 +390,18 @@ Today’s data reinforce the view that Russia’s ability to sustain its war eff
 * [Reuters](https://www.reuters.com/world/merz-advocate-use-frozen-russian-assets-eu-summit-2025-10-16)
 * [New York Post](https://nypost.com/2025/10/18/world-news/kremlin-luring-young-men-into-war-in-ukraine-with-false-promises-of-quiet-service)
 
-[c1]: https://www.russiamatters.org/news/russia-review/russia-review-oct-10-17-2025?utm_source=chatgpt.com "Russia in Review, Oct. 10-17, 2025"
+[c1]: https://www.russiamatters.org/news/russia-review/russia-review-oct-10-17-2025 "Russia in Review, Oct. 10-17, 2025"
 [c2]: https://energyandcleanair.org/september-2025-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions "September 2025 — Monthly analysis of Russian fossil fuel ..."
-[c3]: https://www.business-standard.com/world-news/putin-demands-control-of-key-ukraine-region-in-return-for-peace-report-125101900073_1.html?utm_source=chatgpt.com "Putin demands control of key Ukraine region in return for ..."
-[c4]: https://www.iea.org/commentaries/as-oil-market-surplus-keeps-rising-something-s-got-to-give?utm_source=chatgpt.com "As oil market surplus keeps rising, something's got to give"
+[c3]: https://www.business-standard.com/world-news/putin-demands-control-of-key-ukraine-region-in-return-for-peace-report-125101900073_1.html "Putin demands control of key Ukraine region in return for ..."
+[c4]: https://www.iea.org/commentaries/as-oil-market-surplus-keeps-rising-something-s-got-to-give "As oil market surplus keeps rising, something's got to give"
 [c5]: https://www.reuters.com/world/europe/austria-back-eus-new-russia-sanctions-clearing-hurdle-2025-10-18 "Austria to back EU's new Russia sanctions, clearing hurdle"
 [c6]: https://euromaidanpress.com/2025/10/15/analysis-of-two-months-of-deep-strikes-explains-what-ukraine-really-targets-at-russian-oil-refineries "Analysis of two months of deep strikes explains what ..."
 [c7]: https://foreignpolicy.com/2025/10/16/russia-ukraine-opec-oil-supply-increases-budget "Russia's Oil Earnings May Get Clobbered by OPEC"
-[c8]: https://www.aljazeera.com/news/2025/10/17/russias-funding-for-ukraine-war-set-to-contract-as-new-sanctions-loom?utm_source=chatgpt.com "Russia’s funding for Ukraine war set to ‘contract’ as new sanctions loom"
+[c8]: https://www.aljazeera.com/news/2025/10/17/russias-funding-for-ukraine-war-set-to-contract-as-new-sanctions-loom "Russia’s funding for Ukraine war set to ‘contract’ as new sanctions loom"
 [c9]: https://www.reuters.com/business/energy/russia-announces-budget-changes-aimed-reducing-oil-revenue-dependency-2025-09-18 "Russia announces budget changes aimed at reducing oil revenue dependency"
 [c10]: https://nypost.com/2025/10/18/world-news/kremlin-luring-young-men-into-war-in-ukraine-with-false-promises-of-quiet-service "Kremlin con: Russia luring young men into war in Ukraine with false promises of 'quiet service'"
 [c11]: https://www.reuters.com/world/merz-advocate-use-frozen-russian-assets-eu-summit-2025-10-16 "Merz to advocate use of frozen Russian assets at EU summit"
-[c12]: https://www.aljazeera.com/news/2025/10/19/russia-ukraine-war-list-of-key-events-day-1333?utm_source=chatgpt.com "Russia-Ukraine war: List of key events, day 1,333"
+[c12]: https://www.aljazeera.com/news/2025/10/19/russia-ukraine-war-list-of-key-events-day-1333 "Russia-Ukraine war: List of key events, day 1,333"
 
 
 ---
@@ -523,17 +523,17 @@ Russia’s unsustainability window remains **late‑2025 to mid‑2026**. Given 
 **Conclusion:**
 The latest 24‑h window delivers clear evidence that Russia’s war‑economy is under significant pressure: strategic energy infrastructure attacked, large offensive operation collapsed, fiscal/defence funding falling. These are meaningful early signals of decline in sustainment capacity. While the structural breaking point is still projected for **late‑2025 to mid‑2026**, the risk of an earlier inflection is increasing. Continued monitoring of fuel/logistics indicators, OFZ yields, conscription levels and export revenues remains essential.
 
-[d1]: https://www.theguardian.com/world/2025/oct/20/ukraine-war-briefing-energy-war-continues-with-strikes-on-russian-oil-and-gas-plants?utm_source=chatgpt.com "Ukraine war briefing: Energy war continues with strikes on Russian oil and gas plants"
+[d1]: https://www.theguardian.com/world/2025/oct/20/ukraine-war-briefing-energy-war-continues-with-strikes-on-russian-oil-and-gas-plants "Ukraine war briefing: Energy war continues with strikes on Russian oil and gas plants"
 [d2]: https://euromaidanpress.com/2025/10/20/frontline-report-2025-10-19 "Frontline report: Mission Failed - Russia's ..."
-[d3]: https://www.aljazeera.com/news/2025/10/17/russias-funding-for-ukraine-war-set-to-contract-as-new-sanctions-loom?utm_source=chatgpt.com "Russia's funding for Ukraine war set to 'contract' as new ..."
+[d3]: https://www.aljazeera.com/news/2025/10/17/russias-funding-for-ukraine-war-set-to-contract-as-new-sanctions-loom "Russia's funding for Ukraine war set to 'contract' as new ..."
 [d4]: https://www.reuters.com/world/trump-urged-zelenskiy-cut-deal-with-putin-or-risk-facing-destruction-ft-reports-2025-10-19 "Trump urged Ukraine's Zelenskiy to make concessions to Russia in tense meeting, sources say"
 [d5]: https://www.reuters.com/world/europe/russia-says-its-forces-take-control-three-more-villages-eastern-ukraine-2025-10-17 "Russia says its forces take control of three more villages in eastern Ukraine"
 [d6]: https://kyivindependent.com/ukraine-confirms-drone-strike-on-crimea-oil-depot-releases-footage "Ukraine confirms drone strike on Crimea oil depot ..."
 [d7]: https://carnegieendowment.org/russia-eurasia/politika/2025/09/russian-economy-forecast?lang=en "New Budget Confirms the Russian Public Is Paying ..."
-[d8]: https://newsukraine.rbc.ua/news/ukrainian-foreign-minister-reveals-how-much-1760916189.html?utm_source=chatgpt.com "Ukrainian Foreign Minister reveals how much Russia ..."
+[d8]: https://newsukraine.rbc.ua/news/ukrainian-foreign-minister-reveals-how-much-1760916189.html "Ukrainian Foreign Minister reveals how much Russia ..."
 [d9]: https://nypost.com/2025/10/18/world-news/zelenskys-drone-attacks-on-oil-refineries-causes-russian-fossil-fuel-exports-to-drop-to-lowest-point-during-ukraine-war "Zelensky's drone attacks on oil refineries cause Russian fossil fuel exports to drop to lowest point during Ukraine war"
 [d10]: https://sldinfo.com/2025/10/the-war-in-ukraine-situation-report-october-2025 "The War in Ukraine: Situation Report, October 2025"
-[d11]: https://apnews.com/article/ffcba0fbc060197f50a52110347472a3?utm_source=chatgpt.com "Germany pledges big military aid package to Ukraine as Kyiv puts 2026 defense needs at $120 billion"
+[d11]: https://apnews.com/article/ffcba0fbc060197f50a52110347472a3 "Germany pledges big military aid package to Ukraine as Kyiv puts 2026 defense needs at $120 billion"
 
 
 ---
@@ -657,9 +657,9 @@ Today’s data provide clear incremental evidence of pressure mounting on Russia
 
 [e1]: https://www.reuters.com/business/energy/ukraine-drone-attack-russian-gas-plant-hits-kazakh-output-sources-say-2025-10-20 "Ukraine drone attack on Russian gas plant hits Kazakh output, sources say"
 [e2]: https://www.reuters.com/sustainability/climate-energy/eu-agrees-gradually-end-russian-gas-imports-by-january-1-2028-2025-10-20 "EU agrees to gradually end Russian gas imports by January 1, 2028"
-[e3]: https://apnews.com/article/fd61aa7ed980d2fe111f0521073b5382?utm_source=chatgpt.com "Trump says he's doubtful Ukraine can win the war with Russia as he prepares for Putin meeting"
-[e4]: https://www.theguardian.com/world/2025/oct/20/ukraine-war-briefing-energy-war-continues-with-strikes-on-russian-oil-and-gas-plants?utm_source=chatgpt.com "Ukraine war briefing: Energy war continues with strikes on Russian oil and gas plants"
-[e5]: https://www.theguardian.com/world/2025/oct/20/zelenskyy-calls-for-more-us-patriot-air-defences-after-trump-again-sides-with-putin?utm_source=chatgpt.com "Zelenskyy to visit London for talks before expected Trump-Putin summit"
+[e3]: https://apnews.com/article/fd61aa7ed980d2fe111f0521073b5382 "Trump says he's doubtful Ukraine can win the war with Russia as he prepares for Putin meeting"
+[e4]: https://www.theguardian.com/world/2025/oct/20/ukraine-war-briefing-energy-war-continues-with-strikes-on-russian-oil-and-gas-plants "Ukraine war briefing: Energy war continues with strikes on Russian oil and gas plants"
+[e5]: https://www.theguardian.com/world/2025/oct/20/zelenskyy-calls-for-more-us-patriot-air-defences-after-trump-again-sides-with-putin "Zelenskyy to visit London for talks before expected Trump-Putin summit"
 
 
 ---
@@ -794,10 +794,10 @@ Today’s analysis reinforces that Russia’s war‑economy is under sustained a
 [f4]: https://cepa.org/article/ukraine-hammers-russias-oil-lifeline "Ukraine Hammers Russia's Oil Lifeline"
 [f5]: https://www.reuters.com/world/europe/russia-pushes-back-against-trump-warning-that-russian-economy-is-near-collapse-2025-10-15 "Kremlin rejects Trump's view that the Russian economy ..."
 [f6]: https://www.reuters.com/business/energy/russias-oil-exports-western-ports-stay-close-record-high-october-sources-say-2025-10-10 "Russia's oil exports from western ports to stay close to ..."
-[f7]: https://seekingalpha.com/news/4505106-us-says-india-halves-russian-oil-imports-sources-deny-immediate-cuts---reuters?utm_source=chatgpt.com "U.S. says India halves Russian oil imports, sources deny immediate cuts - Reuters (USO:NYSEARCA)"
+[f7]: https://seekingalpha.com/news/4505106-us-says-india-halves-russian-oil-imports-sources-deny-immediate-cuts---reuters "U.S. says India halves Russian oil imports, sources deny immediate cuts - Reuters (USO:NYSEARCA)"
 [f8]: https://www.reuters.com/business/energy/how-ukraines-european-allies-fuel-russias-war-economy-2025-10-10 "How Ukraine's European allies fuel Russia's war economy"
 [f9]: https://www.reuters.com/world/ukraine-parliament-amends-2025-budget-raises-defence-spending-wartime-record-2025-10-21 "Ukraine parliament amends 2025 budget, raises defence spending to wartime record"
-[f10]: https://www.themoscowtimes.com/2025/10/16/india-moves-to-cut-russian-oil-imports-amid-us-tariff-pressure-reuters-a90827?utm_source=chatgpt.com "India Moves to Cut Russian Oil Imports Amid U.S. Tariff Pressure – Reuters"
+[f10]: https://www.themoscowtimes.com/2025/10/16/india-moves-to-cut-russian-oil-imports-amid-us-tariff-pressure-reuters-a90827 "India Moves to Cut Russian Oil Imports Amid U.S. Tariff Pressure – Reuters"
 
 
 ---
@@ -922,11 +922,11 @@ Structurally, the unsustainability window remains **late‑2025 to mid‑2026**,
 **Conclusion:**
 Today’s report underscores that the sustainability of Russia’s war effort remains under increasing pressure, but not yet in acute collapse. The sanction moves and revenue drops are significant signals of mounting strain, especially on the financial side of Russia’s war machine. The tipping point remains in the **late‑2025 to mid‑2026** window, with a growing probability of challenge in **Q4 2025** if current negative trends continue. Continuous monitoring of export revenues, internal financing health, and frontline operational tempo will be critical to refine this estimate.
 
-[g1]: https://home.treasury.gov/news/press-releases/sb0290?utm_source=chatgpt.com "Treasury Sanctions Major Russian Oil Companies, Calls ..."
+[g1]: https://home.treasury.gov/news/press-releases/sb0290 "Treasury Sanctions Major Russian Oil Companies, Calls ..."
 [g2]: https://www.reuters.com/business/energy/russias-oil-fuel-export-revenues-fell-again-september-iea-says-2025-10-14 "Russia's oil and fuel export revenues fell again in ..."
 [g3]: https://www.reuters.com/business/energy/russian-oil-output-continued-rise-september-opec-data-shows-2025-10-13 "Russian oil output continued to rise in September, OPEC ..."
 [g4]: https://www.reuters.com/business/energy/how-ukraines-european-allies-fuel-russias-war-economy-2025-10-10 "How Ukraine's European allies fuel Russia's war economy"
-[g5]: https://www.theparliamentmagazine.eu/news/article/tomahawks-on-hold-but-ukraines-energy-strikes-are-still-pummeling-russia?utm_source=chatgpt.com "Tomahawks on hold, but Ukraine's energy strikes are still ..."
+[g5]: https://www.theparliamentmagazine.eu/news/article/tomahawks-on-hold-but-ukraines-energy-strikes-are-still-pummeling-russia "Tomahawks on hold, but Ukraine's energy strikes are still ..."
 [g6]: https://moderndiplomacy.eu/2025/10/17/russias-october-energy-revenue-crashes-by-a-fifth "Russia's October Energy Revenue Crashes by a Fifth"
 [g7]: https://www.reuters.com/business/aerospace-defense/russia-ukraine-launch-overnight-missile-strikes-after-trump-putin-summit-delay-2025-10-22 "US sanctions Russian oil companies as Moscow holds ..."
 
@@ -1424,7 +1424,7 @@ We maintain our structural window of Russia’s unsustainability at **late 2025 
 **Conclusion:**
 Today’s developments reinforce that Russia’s war‑sustainment capacity is under increasing strain: export revenue is down, sanctions are ramping, internal stability signals visible. Nevertheless, no single trigger of collapse has yet been observed. The war‑machine continues to function, but its margin for error is narrowing. Monitoring remains focused on NWF drawdown, OFZ yields, major Ukrainian deep strikes disrupting logistics/fuel, and internal Russia stability.
 
-[i1]: https://apnews.com/article/722cd709e7e25266c4a67df6913cdc72?utm_source=chatgpt.com "Russia targets Kyiv with drones, killing 3 and wounding 29"
+[i1]: https://apnews.com/article/722cd709e7e25266c4a67df6913cdc72 "Russia targets Kyiv with drones, killing 3 and wounding 29"
 [i2]: https://www.reuters.com/markets/commodities/trumps-russian-oil-sanctions-gambit-will-test-his-tolerance-pain-2025-10-23 "Trump’s Russian oil sanctions gambit will test his tolerance for pain"
 [i3]: https://www.reuters.com/business/energy/russias-oil-fuel-export-revenues-fell-again-september-iea-says-2025-10-14 "Russia's oil and fuel export revenues fell again in September, IEA says"
 [i4]: https://www.reuters.com/world/asia-pacific/russia-says-more-than-80-people-detained-questioning-after-moscow-street-fight-2025-10-26 "Russia says more than 80 people detained for questioning ..."
@@ -1553,11 +1553,11 @@ We maintain the structural window of Russia’s unsustainability at **late 202
 Today’s events reflect growing pressure on Russia’s sustainment apparatus—especially logistic/fuel disruption and energy‑sector stress—but do not yet meet any trigger for collapse. The war effort remains functioning, but Russia’s margin for error continues to shrink. The unsustainability window of late 2025 to mid‑2026 remains an appropriate estimate. Monitoring remains focused on refined real‑time data on fuel/logistics disruptions, NWF draw‑down, OFZ yields exceeding 15 %, and any large mobilization or regime‑stability shock.
 
 [j1]: https://www.reuters.com/world/europe/ukraines-drone-attack-forces-airport-closures-around-moscow-russia-says-2025-10-26 "Ukraine targets Moscow with dozens of drones, Russia says"
-[j2]: https://united24media.com/latest-news/ukraine-obliterate-russian-fuel-hub-with-precision-drone-strike-in-occupied-luhansk-video-12852?utm_source=chatgpt.com "Ukraine Obliterates Russian Fuel Hub With Precision ..."
-[j3]: https://m.economictimes.com/industry/energy/oil-gas/russias-lukoil-says-it-intends-to-sell-international-assets-due-to-western-sanctions/articleshow/124861415.cms?utm_source=chatgpt.com "Russia's Lukoil says it intends to sell international assets ..."
+[j2]: https://united24media.com/latest-news/ukraine-obliterate-russian-fuel-hub-with-precision-drone-strike-in-occupied-luhansk-video-12852 "Ukraine Obliterates Russian Fuel Hub With Precision ..."
+[j3]: https://m.economictimes.com/industry/energy/oil-gas/russias-lukoil-says-it-intends-to-sell-international-assets-due-to-western-sanctions/articleshow/124861415.cms "Russia's Lukoil says it intends to sell international assets ..."
 [j4]: https://www.reuters.com/business/energy/surplus-capacity-limits-impact-sanctions-oil-prices-iea-says-2025-10-28 "Surplus capacity limits impact of sanctions on oil prices, ..."
 [j5]: https://www.reuters.com/business/energy/oil-dips-opec-output-plans-offset-us-china-trade-optimism-2025-10-28 "Oil edges down as OPEC output plans offset US-China ..."
-[j6]: https://home.treasury.gov/news/press-releases/sb0290?utm_source=chatgpt.com "Treasury Sanctions Major Russian Oil Companies, Calls ..."
+[j6]: https://home.treasury.gov/news/press-releases/sb0290 "Treasury Sanctions Major Russian Oil Companies, Calls ..."
 
 
 ---
@@ -1684,9 +1684,9 @@ The structural window remains **late‑2025 to mid‑2026**. Today’s developme
 **Conclusion:**
 Today brings meaningful warnings: the ~20 % reduction in refining capacity, drone strikes on Russia’s industrial rear, and rising infiltration/attrition at Pokrovsk collectively signal growing stress on Russia’s sustainment apparatus. However, Russia’s export resilience, sanction workarounds, and absence of major internal rupture mean the war‑machine still functions. The unsustainability window remains unchanged at late‑2025 to mid‑2026. Continued focus should be on: frontline fuel/logistic breakdowns, large export flow reductions, budget defaults, major mobilization or internal unrest.
 
-[k1]: https://apnews.com/article/fa04014c6c1bdf0e15123d898c491b03?utm_source=chatgpt.com "Ukraine's long-range strikes cut Russia's oil refining capacity by 20%, Zelenskyy says"
-[k2]: https://www.theguardian.com/world/2025/oct/29/ukraine-war-briefing-moscow-under-drone-siege-for-third-night-running?utm_source=chatgpt.com "Ukraine war briefing: Moscow under drone siege for third night running"
-[k3]: https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-october-25-2025?utm_source=chatgpt.com "Russian Offensive Campaign Assessment, October 25, 2025"
+[k1]: https://apnews.com/article/fa04014c6c1bdf0e15123d898c491b03 "Ukraine's long-range strikes cut Russia's oil refining capacity by 20%, Zelenskyy says"
+[k2]: https://www.theguardian.com/world/2025/oct/29/ukraine-war-briefing-moscow-under-drone-siege-for-third-night-running "Ukraine war briefing: Moscow under drone siege for third night running"
+[k3]: https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-october-25-2025 "Russian Offensive Campaign Assessment, October 25, 2025"
 [k4]: https://www.reuters.com/business/energy/german-econ-minister-us-excludes-rosneft-germany-russia-sanctions-2025-10-28 "US excludes Rosneft Germany from Russia sanctions ..."
 [k5]: https://www.reuters.com/business/energy/kremlin-us-sanctions-against-russian-oil-we-offer-competitive-commodity-2025-10-28 "Kremlin on U.S. effort to wean India and China off Russian energy: we offer a top commodity at a good price"
 [k6]: https://www.reuters.com/world/europe/ukraine-deploys-reinforcements-city-battles-rage-pokrovsk-2025-10-27 "Ukraine deploys reinforcements as fighting spreads in ..."
@@ -1817,12 +1817,12 @@ The structural unsustainability window remains **late‑2025 to mid‑2026**. To
 **Conclusion:**
 Today’s data indicate meaningful early signals that Russia’s war‑sustainment capacity is coming under increasing pressure: Ukraine’s deep‑strike campaign on energy infrastructure and strategic drone strikes behind Russian lines raise the cost of sustainment. The offensive push at Pokrovsk suggests Russia remains committed to high tempo operations, which will consume resources increasingly under stress. Nevertheless, the lack of a sharp financial or mobilisation breakdown means the war‑machine is still functioning. Under the current trends, the unsustainability estimate remains **late‑2025 to mid‑2026**, with conditions for an earlier collapse not yet met. Continuous monitoring of the tripwires listed above remains essential.
 
-[l1]: https://apnews.com/article/fa04014c6c1bdf0e15123d898c491b03?utm_source=chatgpt.com "Ukraine's long-range strikes cut Russia's oil refining capacity by 20%, Zelenskyy says"
-[l2]: https://www.businessinsider.com/ukrainian-drones-hit-russian-pantsir-system-radars-oil-depots-crimea-2025-10?utm_source=chatgpt.com "Ukrainian drones hit a $20 million Pantsir missile system and ..."
+[l1]: https://apnews.com/article/fa04014c6c1bdf0e15123d898c491b03 "Ukraine's long-range strikes cut Russia's oil refining capacity by 20%, Zelenskyy says"
+[l2]: https://www.businessinsider.com/ukrainian-drones-hit-russian-pantsir-system-radars-oil-depots-crimea-2025-10 "Ukrainian drones hit a $20 million Pantsir missile system and ..."
 [l3]: https://kyivindependent.com/ukraine-war-latest-update-2025-10-29 "Ukraine war latest: Pokrovsk's fate hangs in the balance"
 [l4]: https://www.reuters.com/world/ukraine-targets-moscow-with-drones-third-straight-night-russia-says-2025-10-28 "Ukrainian drone attacks target Russian energy ..."
 [l5]: https://www.reuters.com/business/energy/russias-fourth-largest-oil-refinery-halts-processing-unit-after-drone-attack-2025-10-24 "Russia's fourth-largest oil refinery halts processing unit ..."
-[l6]: https://www.rferl.org/a/zelenskyy-trump-pressure-xi-china-support-russia-ukraine/33572998.html?utm_source=chatgpt.com "Zelenskyy Urges Trump to Pressure Xi Over China's Support For Russia In Ukraine War"
+[l6]: https://www.rferl.org/a/zelenskyy-trump-pressure-xi-china-support-russia-ukraine/33572998.html "Zelenskyy Urges Trump to Pressure Xi Over China's Support For Russia In Ukraine War"
 
 
 ---

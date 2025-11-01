@@ -1,0 +1,9 @@
+# Tracking parameters to remove
+utm-source
+utm-medium
+utm-campaign
+fbclid
+gclid
+utm_source
+utm_medium
+utm_campaign

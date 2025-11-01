@@ -1,4 +1,4 @@
-# MD-Link-Norm: A Markdown Link Normalizer
+# md-link-norm: A Markdown Link Normalizer
 
 This is a Python script that normalizes markdown links. When you collate multiple markdown files, you may end up with multiple links with the same ID. This script will normalize the links by restoring link ID uniqueness across the document.
 
@@ -15,30 +15,30 @@ uv sync
 
 ### Command-Line Interface
 
-The main script `main.py` provides a simple command-line interface for renormalizing markdown files.
+The main script `md-link-norm.py` provides a simple command-line interface for normalizing markdown files.
 
 #### Basic Usage
 
 ```bash
-uv run main.py <input_file>
+uv run md-link-norm.py <input_file>
 ```
 
 **Example:**
 ```bash
-uv run main.py document.md
+uv run md-link-norm.py document.md
 ```
 
 This will:
 1. Read `document.md`
 2. Renormalize all links according to the algorithm
-3. Write the output to `document.renormalized.md`
+3. Write the output to `document.normalized.md`
 
 #### Verbose Mode
 
-For detailed progress information during renormalization, use the `--verbose` or `-v` flag:
+For detailed progress information during normalization, use the `--verbose` or `-v` flag:
 
 ```bash
-uv run main.py document.md --verbose
+uv run md-link-norm.py document.md --verbose
 ```
 
 This will display:
@@ -46,12 +46,13 @@ This will display:
 - Each chunk being processed (chunk ID, SOC position)
 - Links and definitions found with their positions
 - Replacement operations being performed
+- URL sanitization progress
 - Final output file size
 
 **Example output:**
 ```
 Reading input file: document.md
-Starting renormalization...
+Starting normalization...
 Document length: 12345 characters
 
 --- Chunk 'a' (SOC=0, starting with lid=1) ---
@@ -60,12 +61,72 @@ Document length: 12345 characters
   Replacing link IDs 1 -> a1 in range [0, 7966)
   Replaced definition [1] -> [a1]
   ...
+
+Sanitizing URLs...
+Loaded 1 sanitization key(s) from: url-sanitization-keys.txt
+Keys to remove: utm-source
+Sanitized 5 URL(s)
+```
+
+#### URL Sanitization
+
+By default, the script sanitizes URLs by removing tracking query parameters. This feature is **enabled by default** and uses the `url-sanitization-keys.txt` file to determine which query parameters to remove.
+
+**Default behavior:**
+```bash
+uv run md-link-norm.py document.md
+# URLs are sanitized using url-sanitization-keys.txt
+```
+
+**Disable sanitization:**
+```bash
+uv run md-link-norm.py document.md --no-sanitization
+```
+
+**Use a custom sanitization keys file:**
+```bash
+uv run md-link-norm.py document.md -s custom-keys.txt
+```
+
+**Sanitize all link types (not just definitions):**
+```bash
+uv run md-link-norm.py document.md -a
+# or
+uv run md-link-norm.py document.md --all-links
+```
+
+By default, only reference-style link definitions (`[id]: url`) are sanitized. With `-a` or `--all-links`, inline links (`[text](url)`) and autolinks (`<url>`) are also sanitized.
+
+**Sanitization Keys File Format:**
+
+The sanitization keys file should contain one query parameter name per line. Empty lines and lines starting with `#` are ignored.
+
+Example `url-sanitization-keys.txt`:
+```
+# Tracking parameters to remove
+utm-source
+utm-medium
+utm-campaign
+fbclid
+gclid
+```
+
+**Example:**
+
+Before sanitization:
+```markdown
+[1]: https://example.com/article?id=123&utm-source=newsletter&utm-campaign=spring2024
+```
+
+After sanitization:
+```markdown
+[1]: https://example.com/article?id=123
 ```
 
 #### Getting Help
 
 ```bash
-uv run main.py --help
+uv run md-link-norm.py --help
 ```
 
 ### Input/Output
@@ -77,13 +138,13 @@ uv run main.py --help
 - Should contain corresponding definitions in the form `[id]: url`
 
 **Output File:**
-- Automatically named as `{input_basename}.renormalized.md`
-- For example: `notes.md` → `notes.renormalized.md`
+- Automatically named as `{input_basename}.normalized.md`
+- For example: `notes.md` → `notes.normalized.md`
 - If the output file exists, it will be **overwritten without warning**
 
 **Chunk ID Format:**
 - Chunk IDs follow Excel-style column naming: `a`, `b`, `c`, ..., `z`, `aa`, `ab`, `ac`, etc.
-- Links are renormalized as `{chunk_id}{link_id}`: `a1`, `a2`, `b1`, `b2`, etc.
+- Links are normalized as `{chunk_id}{link_id}`: `a1`, `a2`, `b1`, `b2`, etc.
 
 ### Error Handling
 
@@ -93,22 +154,24 @@ The script performs strict validation:
 - **Unreadable file**: Exits with error if file can't be read (permissions, encoding issues)
 - **Unwritable output**: Exits with error if the output directory isn't writable
 - **Malformed links**: Prints warning if a link has no corresponding definition (skips that link)
+- **Missing sanitization keys file**: Exits with error if the specified keys file doesn't exist (unless `--no-sanitization` is used)
+- **Malformed URLs**: Prints warning and leaves URL unchanged (only in verbose mode)
 
 ### Example Workflow
 
 ```bash
 # Process a sample file
-uv run main.py data/denormalized-sample1.md
+uv run md-link-norm.py data/denormalized-sample1.md
 
 # Output:
-# Successfully renormalized: data/denormalized-sample1.md
-# Output written to: data/denormalized-sample1.renormalized.md
+# Successfully normalized: data/denormalized-sample1.md
+# Output written to: data/denormalized-sample1.normalized.md
 
 # Process with verbose output to see details
-uv run main.py data/denormalized-sample1.md -v
+uv run md-link-norm.py data/denormalized-sample1.md -v
 
 # View the results
-cat data/denormalized-sample1.renormalized.md
+cat data/denormalized-sample1.normalized.md
 ```
 
 ### What Gets Renormalized?
@@ -168,7 +231,7 @@ The logic of the algorithm is as follows:
      - set `SOC` to `EOC` + 1;
      - go back to step 2.
    
-The script will output the normalized text corpus to a new file. The output file will have the same name as the input file, but with the extension `.renormalized.md`. A sample file can be found in `data/denormalized-sample1.md`.
+The script will output the normalized text corpus to a new file. The output file will have the same name as the input file, but with the extension `.normalized.md`. A sample file can be found in `data/denormalized-sample1.md`.
 
 ## Library API
 
@@ -299,6 +362,127 @@ Replace the definition ID at the specified position.
 text = "[1]: https://example.com"
 result = replace_definition_id(text, 1, 'a1', 0)
 # Returns: "[a1]: https://example.com"
+```
+
+### URL Sanitization Functions
+
+#### `load_sanitization_keys(filepath)`
+
+Load URL sanitization keys from a file.
+
+**Parameters:**
+- `filepath` (Path): Path to the sanitization keys file
+
+**Returns:**
+- `set[str]`: Set of query parameter keys to remove
+
+**Raises:**
+- `FileNotFoundError`: If the file doesn't exist
+- `PermissionError`: If the file can't be read
+
+**Example:**
+```python
+from pathlib import Path
+from markdown_parser import load_sanitization_keys
+
+keys = load_sanitization_keys(Path("url-sanitization-keys.txt"))
+# Returns: {'utm-source', 'utm-medium', 'fbclid'}
+```
+
+#### `sanitize_url(url, keys, verbose=False)`
+
+Remove specified query parameters from a URL.
+
+**Parameters:**
+- `url` (str): The URL to sanitize
+- `keys` (set[str]): Set of query parameter keys to remove
+- `verbose` (bool, optional): Whether to print warnings for malformed URLs
+
+**Returns:**
+- `tuple[str, bool]`: (sanitized_url, was_sanitized)
+  - `sanitized_url`: The URL with specified query parameters removed
+  - `was_sanitized`: True if any parameters were removed, False otherwise
+
+**Example:**
+```python
+from markdown_parser import sanitize_url
+
+url = "https://example.com/page?id=123&utm-source=email"
+keys = {"utm-source", "utm-campaign"}
+sanitized, changed = sanitize_url(url, keys)
+# Returns: ("https://example.com/page?id=123", True)
+```
+
+#### `find_all_definitions(text)`
+
+Find all markdown definitions in the text.
+
+**Parameters:**
+- `text` (str): The text to search in
+
+**Returns:**
+- `list[dict]`: List of dictionaries with keys `'id'`, `'url'`, `'line_start'`, `'line_end'`, `'url_start'`, `'url_end'`
+
+**Example:**
+```python
+text = "[a1]: https://example.com\n[a2]: https://example.org"
+definitions = find_all_definitions(text)
+# Returns list of definition info
+```
+
+#### `find_all_inline_links(text)`
+
+Find all inline markdown links in the text.
+
+**Parameters:**
+- `text` (str): The text to search in
+
+**Returns:**
+- `list[dict]`: List of dictionaries with keys `'text'`, `'url'`, `'start'`, `'end'`, `'url_start'`, `'url_end'`
+
+**Example:**
+```python
+text = "[click here](https://example.com)"
+links = find_all_inline_links(text)
+```
+
+#### `find_all_autolinks(text)`
+
+Find all autolinks in the text.
+
+**Parameters:**
+- `text` (str): The text to search in
+
+**Returns:**
+- `list[dict]`: List of dictionaries with keys `'url'`, `'start'`, `'end'`, `'url_start'`, `'url_end'`
+
+**Example:**
+```python
+text = "Visit <https://example.com> for more info"
+autolinks = find_all_autolinks(text)
+```
+
+#### `sanitize_markdown_urls(text, keys, all_links=False, verbose=False)`
+
+Sanitize URLs in markdown text by removing specified query parameters.
+
+**Parameters:**
+- `text` (str): The markdown text to sanitize
+- `keys` (set[str]): Set of query parameter keys to remove
+- `all_links` (bool, optional): If True, sanitize all link types; if False, only definitions
+- `verbose` (bool, optional): If True, print warnings for malformed URLs
+
+**Returns:**
+- `str`: Sanitized markdown text
+
+**Example:**
+```python
+from markdown_parser import sanitize_markdown_urls
+
+text = "[a1]: https://example.com?id=1&utm-source=email"
+keys = {"utm-source"}
+sanitized = sanitize_markdown_urls(text, keys)
+# Returns: "[a1]: https://example.com?id=1"
 ```
 
 ## Usage Example

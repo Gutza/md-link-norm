@@ -1,7 +1,7 @@
 """
-Markdown Link Renormalizer - Main CLI entry point.
+Markdown Link Normalizer - Main CLI entry point.
 
-This script renormalizes markdown links in a collated document, ensuring
+This script normalizes markdown links in a collated document, ensuring
 each chunk has unique link IDs following the pattern: a1, a2, b1, b2, etc.
 """
 
@@ -13,6 +13,8 @@ from markdown_parser import (
     find_definition,
     replace_link_ids,
     replace_definition_id,
+    load_sanitization_keys,
+    sanitize_markdown_urls,
 )
 
 
@@ -49,9 +51,9 @@ def generate_chunk_id(index: int) -> str:
     return result
 
 
-def renormalize_markdown(text: str, verbose: bool = False) -> str:
+def normalize_markdown(text: str, verbose: bool = False) -> str:
     """
-    Renormalize markdown links according to the algorithm.
+    Normalize markdown links according to the algorithm.
     
     Algorithm:
     1. Initialize SOC=0, lid=1, cid='a'
@@ -69,14 +71,14 @@ def renormalize_markdown(text: str, verbose: bool = False) -> str:
         verbose: Print progress information
     
     Returns:
-        Renormalized markdown text
+        normalized markdown text
     """
     soc = 0  # Start of chunk
     lid = 1  # Link ID
     cid_index = 0  # Chunk ID index (0='a', 1='b', etc.)
     
     if verbose:
-        print(f"Starting renormalization...")
+        print(f"Starting normalization...")
         print(f"Document length: {len(text)} characters")
     
     while True:
@@ -93,7 +95,7 @@ def renormalize_markdown(text: str, verbose: bool = False) -> str:
             if link is None:
                 # No more links with this ID - we're done!
                 if verbose:
-                    print(f"No link found with ID {lid}. Renormalization complete.")
+                    print(f"No link found with ID {lid}. Normalization complete.")
                 return text
             
             if verbose:
@@ -163,21 +165,46 @@ Examples:
   python main.py document.md
   python main.py document.md --verbose
   python main.py data/denormalized-sample1.md -v
+  python main.py document.md --no-sanitization
+  python main.py document.md -s custom-keys.txt
+  python main.py document.md -a  # Sanitize all link types
 
-The output file will be named: {input}.renormalized.md
+The output file will be named: {input}.normalized.md
+
+By default, URLs are sanitized to remove tracking parameters specified in
+url-sanitization-keys.txt. Use --no-sanitization to disable this feature.
         """
     )
     
     parser.add_argument(
         "input_file",
         type=str,
-        help="Input markdown file to renormalize"
+        help="Input markdown file to normalize"
     )
     
     parser.add_argument(
         "-v", "--verbose",
         action="store_true",
         help="Print detailed progress information"
+    )
+    
+    parser.add_argument(
+        "--no-sanitization",
+        action="store_true",
+        help="Disable URL sanitization (removes query parameters by default)"
+    )
+    
+    parser.add_argument(
+        "-s", "--sanitization-keys",
+        type=str,
+        default="url-sanitization-keys.txt",
+        help="File containing query parameter keys to remove (default: url-sanitization-keys.txt)"
+    )
+    
+    parser.add_argument(
+        "-a", "--all-links",
+        action="store_true",
+        help="Sanitize all link types (definitions, inline links, autolinks) instead of just definitions"
     )
     
     args = parser.parse_args()
@@ -204,7 +231,7 @@ The output file will be named: {input}.renormalized.md
         sys.exit(1)
     
     # Generate output filename
-    output_path = input_path.parent / f"{input_path.stem}.renormalized{input_path.suffix}"
+    output_path = input_path.parent / f"{input_path.stem}.normalized{input_path.suffix}"
     
     # Validate output path writability
     output_parent = output_path.parent
@@ -243,28 +270,70 @@ The output file will be named: {input}.renormalized.md
     
     # Renormalize
     try:
-        renormalized_text = renormalize_markdown(text, verbose=args.verbose)
+        normalized_text = normalize_markdown(text, verbose=args.verbose)
     except Exception as e:
-        print(f"Error during renormalization: {e}", file=sys.stderr)
+        print(f"Error during normalization: {e}", file=sys.stderr)
         if args.verbose:
             import traceback
             traceback.print_exc()
         sys.exit(1)
     
+    # Sanitize URLs (unless disabled)
+    final_text = normalized_text
+    if not args.no_sanitization:
+        if args.verbose:
+            print(f"\nSanitizing URLs...")
+        
+        # Load sanitization keys
+        sanitization_keys_path = Path(args.sanitization_keys)
+        try:
+            sanitization_keys = load_sanitization_keys(sanitization_keys_path)
+            
+            if args.verbose:
+                print(f"Loaded {len(sanitization_keys)} sanitization key(s) from: {sanitization_keys_path}")
+                if sanitization_keys:
+                    print(f"Keys to remove: {', '.join(sorted(sanitization_keys))}")
+        except FileNotFoundError:
+            print(f"Error: Sanitization keys file not found: {sanitization_keys_path}", file=sys.stderr)
+            sys.exit(1)
+        except PermissionError:
+            print(f"Error: No permission to read sanitization keys file: {sanitization_keys_path}", file=sys.stderr)
+            sys.exit(1)
+        except Exception as e:
+            print(f"Error loading sanitization keys from {sanitization_keys_path}: {e}", file=sys.stderr)
+            sys.exit(1)
+        
+        # Sanitize URLs
+        try:
+            final_text = sanitize_markdown_urls(
+                normalized_text,
+                sanitization_keys,
+                all_links=args.all_links,
+                verbose=args.verbose
+            )
+        except Exception as e:
+            print(f"Error during URL sanitization: {e}", file=sys.stderr)
+            if args.verbose:
+                import traceback
+                traceback.print_exc()
+            sys.exit(1)
+    elif args.verbose:
+        print(f"\nURL sanitization disabled (--no-sanitization)")
+    
     # Write output file
     try:
         with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(renormalized_text)
+            f.write(final_text)
     except Exception as e:
         print(f"Error writing output file {output_path}: {e}", file=sys.stderr)
         sys.exit(1)
     
     # Success
-    print(f"Successfully renormalized: {input_path}")
+    print(f"Successfully normalized: {input_path}")
     print(f"Output written to: {output_path}")
     
     if args.verbose:
-        print(f"\nOutput file size: {len(renormalized_text)} characters")
+        print(f"\nOutput file size: {len(final_text)} characters")
 
 
 if __name__ == "__main__":
