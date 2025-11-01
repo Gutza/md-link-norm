@@ -158,7 +158,7 @@ def normalize_markdown(text: str, verbose: bool = False) -> str:
 def main():
     """Main CLI entry point."""
     parser = argparse.ArgumentParser(
-        description="Renormalize markdown links in a collated document.",
+        description="Normalize markdown links in a collated document.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -197,8 +197,8 @@ url-sanitization-keys.txt. Use --no-sanitization to disable this feature.
     parser.add_argument(
         "-s", "--sanitization-keys",
         type=str,
-        default="url-sanitization-keys.txt",
-        help="File containing query parameter keys to remove (default: url-sanitization-keys.txt)"
+        default=None,
+        help="File containing query parameter keys to remove (default: url-sanitization-keys.txt in script directory)"
     )
     
     parser.add_argument(
@@ -268,7 +268,7 @@ url-sanitization-keys.txt. Use --no-sanitization to disable this feature.
         print(f"Error reading file {input_path}: {e}", file=sys.stderr)
         sys.exit(1)
     
-    # Renormalize
+    # Normalize
     try:
         normalized_text = normalize_markdown(text, verbose=args.verbose)
     except Exception as e:
@@ -285,7 +285,13 @@ url-sanitization-keys.txt. Use --no-sanitization to disable this feature.
             print(f"\nSanitizing URLs...")
         
         # Load sanitization keys
-        sanitization_keys_path = Path(args.sanitization_keys)
+        if args.sanitization_keys is None:
+            # Default: resolve to script directory
+            script_dir = Path(__file__).parent
+            sanitization_keys_path = script_dir / "url-sanitization-keys.txt"
+        else:
+            # User provided: use their convention (absolute or relative to cwd)
+            sanitization_keys_path = Path(args.sanitization_keys)
         try:
             sanitization_keys = load_sanitization_keys(sanitization_keys_path)
             

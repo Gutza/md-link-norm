@@ -30,7 +30,7 @@ uv run md-link-norm.py document.md
 
 This will:
 1. Read `document.md`
-2. Renormalize all links according to the algorithm
+2. Normalize all links according to the algorithm
 3. Write the output to `document.normalized.md`
 
 #### Verbose Mode
@@ -174,7 +174,7 @@ uv run md-link-norm.py data/denormalized-sample1.md -v
 cat data/denormalized-sample1.normalized.md
 ```
 
-### What Gets Renormalized?
+### What Gets Normalized?
 
 **Before:**
 ```markdown
