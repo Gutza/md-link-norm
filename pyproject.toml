@@ -1,0 +1,7 @@
+[project]
+name = "2025-11-01-markdown-link-renormalizer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
