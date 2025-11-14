@@ -10,9 +10,10 @@ from markdown_parser import (
     find_link,
     find_all_links_in_range,
     get_all_link_ids,
-    find_definition,
+    find_numeric_definition,
     replace_link_ids,
     replace_definition_id,
+    find_all_links,
 )
 
 
@@ -218,6 +219,224 @@ class TestGetAllLinkIds:
         assert ids == set()
 
 
+class TestFindAllLinks:
+    """Tests for find_all_links function."""
+
+    def test_find_all_links_numeric_ids(self, simple_text):
+        """Test finding all links with numeric IDs."""
+        links = find_all_links(simple_text)
+        assert len(links) == 2  # Two unique IDs: '1' and '2'
+        assert '1' in links
+        assert '2' in links
+        assert links['1'] == {'text': 'link one', 'url': 'https://example.com/one'}  # First occurrence of '1'
+        assert links['2'] == {'text': 'link two', 'url': 'https://example.com/two'}
+
+    def test_find_all_links_alphanumeric_ids(self):
+        """Test finding links with alphanumeric IDs."""
+        text = """Here is [first link][a1] and [second link][b2].
+Also [third link][c3] and [fourth][a1]."""
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs: 'a1', 'b2', 'c3'
+        assert 'a1' in links
+        assert 'b2' in links
+        assert 'c3' in links
+        assert links['a1'] == {'text': 'first link'}  # First occurrence of 'a1'
+        assert links['b2'] == {'text': 'second link'}
+        assert links['c3'] == {'text': 'third link'}
+
+    def test_find_all_links_mixed_ids(self):
+        """Test finding links with mixed numeric and alphanumeric IDs."""
+        text = "[link1][1] and [link2][a1] and [link3][b2] and [link4][10]"
+        links = find_all_links(text)
+        assert len(links) == 4  # Four unique IDs
+        assert '1' in links
+        assert 'a1' in links
+        assert 'b2' in links
+        assert '10' in links
+        assert links['1'] == {'text': 'link1'}
+        assert links['a1'] == {'text': 'link2'}
+        assert links['b2'] == {'text': 'link3'}
+        assert links['10'] == {'text': 'link4'}
+
+    def test_find_all_links_empty_text(self):
+        """Test with empty text."""
+        links = find_all_links("")
+        assert links == {}
+
+    def test_find_all_links_no_links(self):
+        """Test with text containing no links."""
+        text = "This is just plain text with no links at all."
+        links = find_all_links(text)
+        assert links == {}
+
+    def test_find_all_links_ignores_inline_links(self):
+        """Test that inline links [text](url) are not matched."""
+        text = "Here is [inline link](https://example.com) and [ref link][1]."
+        links = find_all_links(text)
+        assert len(links) == 1
+        assert '1' in links
+        assert links['1'] == {'text': 'ref link'}
+
+    def test_find_all_links_ignores_nested_brackets(self):
+        """Test that nested brackets are not matched."""
+        text = "Invalid [[nested]][1] and valid [text][1]"
+        links = find_all_links(text)
+        assert len(links) == 1
+        assert '1' in links
+        assert links['1'] == {'text': 'text'}
+
+    def test_find_all_links_complex_text(self, complex_text):
+        """Test finding all links in complex text."""
+        links = find_all_links(complex_text)
+        assert len(links) == 5  # Five unique IDs: 1, 2, 3, 10, 100
+        # Verify we found all unique IDs with their first occurrence text
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert '10' in links
+        assert '100' in links
+        assert links['1'] == {'text': 'first link', 'url': 'https://example.com/first'}
+        assert links['2'] == {'text': 'second link', 'url': 'https://example.com/second'}
+        assert links['3'] == {'text': 'third link', 'url': 'https://example.com/third'}
+        assert links['10'] == {'text': 'link four', 'url': 'https://example.com/ten'}
+        assert links['100'] == {'text': 'link five', 'url': 'https://example.com/hundred'}
+
+    def test_find_all_links_multiline(self):
+        """Test finding links across multiple lines."""
+        text = """Line 1 with [link1][a1]
+Line 2 with [link2][b1]
+Line 3 with [link3][c1]"""
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs
+        assert 'a1' in links
+        assert 'b1' in links
+        assert 'c1' in links
+        assert links['a1'] == {'text': 'link1'}
+        assert links['b1'] == {'text': 'link2'}
+        assert links['c1'] == {'text': 'link3'}
+
+    def test_find_all_links_special_characters_in_text(self):
+        """Test links with special characters in link text."""
+        text = "[link with spaces][1] and [link-with-dashes][2] and [link_with_underscores][3]"
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1'] == {'text': 'link with spaces'}
+        assert links['2'] == {'text': 'link-with-dashes'}
+        assert links['3'] == {'text': 'link_with_underscores'}
+
+    def test_find_all_links_special_characters_in_id(self):
+        """Test links with special characters in ID."""
+        text = "[link1][id-1] and [link2][id_2] and [link3][id.3]"
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs
+        assert 'id-1' in links
+        assert 'id_2' in links
+        assert 'id.3' in links
+        assert links['id-1'] == {'text': 'link1'}
+        assert links['id_2'] == {'text': 'link2'}
+        assert links['id.3'] == {'text': 'link3'}
+
+    def test_find_all_links_adjacent_links(self):
+        """Test finding adjacent links with no space between them."""
+        text = "[first][1][second][2][third][3]"
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1'] == {'text': 'first'}
+        assert links['2'] == {'text': 'second'}
+        assert links['3'] == {'text': 'third'}
+
+    def test_find_all_links_real_world(self, real_world_sample):
+        """Test finding links in real-world markdown."""
+        links = find_all_links(real_world_sample)
+        assert len(links) == 3  # Three unique IDs
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1']['text'] == 'Reuters'
+        assert 'url' in links['1']
+        assert links['1']['url'].startswith('https://www.reuters.com/world/europe/')
+        assert links['2']['text'] == 'The Kyiv Independent'
+        assert 'url' in links['2']
+        assert links['2']['url'].startswith('https://kyivindependent.com/')
+        assert links['3']['text'] == 'Reuters'
+        assert 'url' in links['3']
+        assert links['3']['url'].startswith('https://www.reuters.com/sustainability/')
+
+    def test_find_simple_links(self):
+        text = "[1] and [2] and [3]"
+        links = find_all_links(text)
+        assert len(links) == 3  # Three unique IDs
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1'] == {}  # Simple links have empty dict values
+        assert links['2'] == {}
+        assert links['3'] == {}
+
+    def test_find_mixed_links(self):
+        text = "[1] and [second link][2]"
+        links = find_all_links(text)
+        assert len(links) == 2  # Two unique IDs
+        assert '1' in links
+        assert '2' in links
+        assert links['1'] == {}  # Simple link has empty dict value
+        assert links['2'] == {'text': 'second link'}  # Regular link has text
+
+    def test_find_normal_links_with_definitions(self):
+        text = "[first][1] and [second][2] and [third][3]\n"
+        text += "[1]: https://example.com/one\n"
+        text += "[2]: https://example.com/two\n"
+        text += "[3]: https://example.com/three\n"
+        links = find_all_links(text)
+        assert len(links) == 3
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1'] == {'text': 'first', 'url': 'https://example.com/one'}
+        assert links['2'] == {'text': 'second', 'url': 'https://example.com/two'}
+        assert links['3'] == {'text': 'third', 'url': 'https://example.com/three'}
+
+    def test_find_simple_links_with_definitions(self):
+        text = "[1] and [2] and [3]\n"
+        text += "[1]: https://example.com/one\n"
+        text += "[2]: https://example.com/two\n"
+        text += "[3]: https://example.com/three\n"
+        links = find_all_links(text)
+        assert len(links) == 3
+        assert '1' in links
+        assert '2' in links
+        assert '3' in links
+        assert links['1'] == {'url': 'https://example.com/one'}
+        assert links['2'] == {'url': 'https://example.com/two'}
+        assert links['3'] == {'url': 'https://example.com/three'}
+
+    def test_find_mixed_links_with_definitions(self):
+        text = "[1] and [second link][2]\n"
+        text += "[1]: https://example.com/one\n"
+        text += "[2]: https://example.com/two\n"
+        links = find_all_links(text)
+        assert len(links) == 2
+        assert '1' in links
+        assert '2' in links
+        assert links['1'] == {'url': 'https://example.com/one'}
+        assert links['2'] == {'text': 'second link', 'url': 'https://example.com/two'}
+        
+    def test_find_simple_links_with_and_without_definitions(self):
+        text = "[1] and [2]\n"
+        text += "[1]: https://example.com/one\n"
+        links = find_all_links(text)
+        assert len(links) == 2
+        assert '1' in links
+        assert '2' in links
+        assert links['1'] == {'url': 'https://example.com/one'}
+        assert links['2'] == {}
+
 # ============================================================================
 # DEFINITION DETECTION TESTS
 # ============================================================================
@@ -227,7 +446,7 @@ class TestFindDefinition:
 
     def test_find_simple_definition(self, simple_text):
         """Test finding a simple definition."""
-        result = find_definition(simple_text, 1)
+        result = find_numeric_definition(simple_text, 1)
         assert result is not None
         assert result['id'] == 1
         assert result['full_match'] == '[1]: '
@@ -235,36 +454,36 @@ class TestFindDefinition:
 
     def test_find_definition_various_ids(self, complex_text):
         """Test finding definitions with various IDs."""
-        result1 = find_definition(complex_text, 1)
+        result1 = find_numeric_definition(complex_text, 1)
         assert result1 is not None
         assert result1['id'] == 1
 
-        result10 = find_definition(complex_text, 10)
+        result10 = find_numeric_definition(complex_text, 10)
         assert result10 is not None
         assert result10['id'] == 10
 
-        result100 = find_definition(complex_text, 100)
+        result100 = find_numeric_definition(complex_text, 100)
         assert result100 is not None
         assert result100['id'] == 100
 
     def test_find_definition_not_found(self, simple_text):
         """Test when definition doesn't exist."""
-        result = find_definition(simple_text, 999)
+        result = find_numeric_definition(simple_text, 999)
         assert result is None
 
     def test_find_definition_with_start_pos(self, complex_text):
         """Test finding definition from a specific position."""
         # Find where first definition is
-        first_def = find_definition(complex_text, 1)
+        first_def = find_numeric_definition(complex_text, 1)
 
         # Try to find it again from after that position
         # Should not find it
-        next_def = find_definition(complex_text, 1, start_pos=first_def['end'])
+        next_def = find_numeric_definition(complex_text, 1, start_pos=first_def['end'])
         assert next_def is None
 
     def test_find_definition_line_boundaries(self, simple_text):
         """Test that line boundaries are correctly identified."""
-        result = find_definition(simple_text, 1)
+        result = find_numeric_definition(simple_text, 1)
         assert result is not None
 
         # Extract the full line
@@ -275,7 +494,7 @@ class TestFindDefinition:
     def test_find_definition_at_file_start(self):
         """Test definition at the very start of file."""
         text = "[1]: https://example.com\n"
-        result = find_definition(text, 1)
+        result = find_numeric_definition(text, 1)
         assert result is not None
         assert result['start'] == 0
         assert result['line_start'] == 0
@@ -283,17 +502,17 @@ class TestFindDefinition:
     def test_find_definition_at_file_end(self):
         """Test definition at the end of file (no trailing newline)."""
         text = "Some text\n[1]: https://example.com"
-        result = find_definition(text, 1)
+        result = find_numeric_definition(text, 1)
         assert result is not None
         assert result['line_end'] == len(text)
 
     def test_find_definition_must_be_line_start(self):
         """Test that definition must be at line start."""
         text = "Not at start [1]: https://example.com\n[2]: https://valid.com"
-        result1 = find_definition(text, 1)
+        result1 = find_numeric_definition(text, 1)
         assert result1 is None  # [1] is not at line start
 
-        result2 = find_definition(text, 2)
+        result2 = find_numeric_definition(text, 2)
         assert result2 is not None  # [2] is at line start
 
 
@@ -399,7 +618,7 @@ class TestRangeOperations:
 """
         # SOC = start, EOC = first definition of [1]
         soc = 0
-        def1 = find_definition(text, 1)
+        def1 = find_numeric_definition(text, 1)
         eoc = def1['start']
 
         # Find all links with ID 1 between SOC and EOC
@@ -454,11 +673,11 @@ class TestRealWorldData:
 
     def test_real_world_definitions(self, real_world_sample):
         """Test finding definitions in real-world text."""
-        def1 = find_definition(real_world_sample, 1)
+        def1 = find_numeric_definition(real_world_sample, 1)
         assert def1 is not None
         assert 'reuters.com' in real_world_sample[def1['line_start']:def1['line_end']]
 
-        def2 = find_definition(real_world_sample, 2)
+        def2 = find_numeric_definition(real_world_sample, 2)
         assert def2 is not None
         assert 'kyivindependent.com' in real_world_sample[def2['line_start']:def2['line_end']]
 
@@ -489,7 +708,7 @@ More text here.
         assert link is not None
 
         # Step 2: Find definition of ID 1
-        definition = find_definition(text, 1)
+        definition = find_numeric_definition(text, 1)
         assert definition is not None
         eoc = definition['start']
 
@@ -514,7 +733,7 @@ More text here.
 """
         # Chunk 1: Process ID 1
         soc = 0
-        def1 = find_definition(text, 1)
+        def1 = find_numeric_definition(text, 1)
         eoc = def1['start']
 
         text = replace_link_ids(text, 1, 'a1', soc, eoc)
@@ -525,7 +744,7 @@ More text here.
         link2 = find_link(text, 2, start_pos=soc)
         if link2 and link2['start'] < eoc:
             # ID 2 is in same chunk - process it
-            def2 = find_definition(text, 2)
+            def2 = find_numeric_definition(text, 2)
             # Update EOC to the later definition if needed
             if def2['start'] > eoc:
                 eoc = def2['start']
@@ -549,7 +768,7 @@ More text here.
 [2]: https://two.com
 """
         # Process ID 1
-        def1 = find_definition(text, 1)
+        def1 = find_numeric_definition(text, 1)
         eoc = def1['start']
 
         # Check if first link with ID 2 is before or after EOC
@@ -583,7 +802,7 @@ More text with [fourth][1] and [fifth][2].
         assert link is not None
 
         # Find first definition of ID 1
-        definition = find_definition(text, lid)
+        definition = find_numeric_definition(text, lid)
         eoc = definition['start']
 
         # Replace all links with ID 1 between SOC and EOC
@@ -596,7 +815,7 @@ More text with [fourth][1] and [fifth][2].
         if link2 and link2['start'] < eoc:
             # ID 2 is in same chunk
             text = replace_link_ids(text, lid, 'a2', soc, eoc)
-            def2 = find_definition(text, lid)
+            def2 = find_numeric_definition(text, lid)
             text = replace_definition_id(text, lid, 'a2', def2['start'])
 
         # Verify first chunk

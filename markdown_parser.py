@@ -62,6 +62,86 @@ def find_link(
     return None
 
 
+def find_all_links(markdown_text: str) -> dict[str, dict[str, str]]:
+    """
+    Find all unique links in the text. Not limited to numbered links.
+    
+    Supports both reference links [text][id] and simple links [id].
+    Returns only the first occurrence of each unique link ID.
+
+    Args:
+        markdown_text: The markdown text to search in
+
+    Returns:
+        Dictionary where:
+        - Keys are link IDs (strings)
+        - Values are dictionaries:
+          - Reference links [text][id]: {'text': 'text value'}
+          - Simple links [id]: {} (empty dict)
+        Returns an empty dictionary if no links are found
+    """
+    results = []
+    excluded_positions = set()
+    
+    # First pass: Find all reference links [text][id]
+    ref_pattern = r'\[([^\[\]]+)\]\[([^\[\]]+)\]'
+    
+    for match in re.finditer(ref_pattern, markdown_text):
+        results.append({
+            'pos': match.start(),
+            'id': match.group(2),
+            'data': {'text': match.group(1)}
+        })
+        # Mark all positions in this match as excluded
+        for pos in range(match.start(), match.end()):
+            excluded_positions.add(pos)
+    
+    # Second pass: Find simple links [id], excluding already-processed positions
+    simple_pattern = r'\[([^\[\]]+)\]'
+    
+    for match in re.finditer(simple_pattern, markdown_text):
+        start = match.start()
+        end = match.end()
+        
+        # Skip if this position was part of a reference link
+        if start in excluded_positions:
+            continue
+        
+        # Skip if preceded by '[' or ']' (nested brackets or part of invalid reference)
+        # Valid reference links [text][id] would have been caught in first pass
+        prev_char = markdown_text[start - 1] if start > 0 else None
+        if prev_char in ('[', ']'):
+            continue
+        
+        # Skip if followed by '(' (inline link) or ':' (definition)
+        next_char = markdown_text[end] if end < len(markdown_text) else None
+        if next_char in ('(', ':'):
+            continue
+        
+        results.append({
+            'pos': start,
+            'id': match.group(1),
+            'data': {}
+        })
+    
+    # Sort by position and build dictionary with first occurrence only
+    results.sort(key=lambda x: x['pos'])
+    
+    link_dict = {}
+    for item in results:
+        link_id = item['id']
+        # Only add if we haven't seen this ID before (first occurrence)
+        if link_id not in link_dict:
+            link_dict[link_id] = item['data']
+    
+    # Add URL field when definitions are available
+    for link_id in link_dict:
+        url = retrieve_link_url(markdown_text, link_id)
+        if url is not None:
+            link_dict[link_id]['url'] = url
+    
+    return link_dict
+
 def find_all_links_in_range(
     text: str, link_id: int, start_pos: int, end_pos: int
 ) -> list[dict]:
@@ -137,8 +217,26 @@ def get_all_link_ids(
 
     return link_ids
 
+def retrieve_link_url(
+    text: str, link_id: str
+) -> Optional[str]:
+    """
+    Retrieve the URL of the link with the given ID.
 
-def find_definition(
+    Args:
+        text: The text to search in
+        link_id: The link ID to search for (not necessarily an integer)
+
+    Returns:
+        The URL of the link, or None if no link found
+    """
+    pattern = r'^\[([^\]]+)\]:\s?(.+)$'
+    for match in re.finditer(pattern, text, re.MULTILINE):
+        if match.group(1) == link_id:
+            return match.group(2)
+    return None
+
+def find_numeric_definition(
     text: str, def_id: int, start_pos: int = 0
 ) -> Optional[dict]:
     """
@@ -232,7 +330,7 @@ def replace_definition_id(
         Modified text with the replacement made
     """
     # Find the definition at or near the specified position
-    definition = find_definition(text, old_id, def_position)
+    definition = find_numeric_definition(text, old_id, def_position)
 
     if definition is None:
         return text

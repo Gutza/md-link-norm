@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from markdown_parser import (
     find_link,
-    find_definition,
+    find_numeric_definition,
     replace_link_ids,
     replace_definition_id,
     load_sanitization_keys,
@@ -102,7 +102,7 @@ def normalize_markdown(text: str, verbose: bool = False) -> str:
                 print(f"  Found link [{lid}] at position {link['start']}")
             
             # Step 3: Find first definition of lid (search entire document)
-            definition = find_definition(text, lid, start_pos=0)
+            definition = find_numeric_definition(text, lid, start_pos=0)
             
             if definition is None:
                 if verbose:
